@@ -1,0 +1,18 @@
+# 0. Mostek wymagany do poprawnego działania wtyczek z Oh My Zsh
+getantidote/use-omz
+
+# 1. Dodatkowe uzupełnienia (musi być przed compinit)
+zsh-users/zsh-completions kind:fpath
+
+# 2. Gotowe zestawy aliasów z Oh My Zsh (bez bloatu)
+ohmyzsh/ohmyzsh path:plugins/systemd
+ohmyzsh/ohmyzsh path:plugins/debian
+ohmyzsh/ohmyzsh path:plugins/sudo
+
+# 3. Interaktywne menu FZF pod klawiszem Tab
+Aloxaf/fzf-tab
+
+# 4. Podpowiedzi, wyszukiwanie i kolorowanie składni
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-history-substring-search
+zdharma-continuum/fast-syntax-highlighting kind:defer
