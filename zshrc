@@ -139,4 +139,5 @@ else
   HOST_PART="%F{cyan}%m%f"
 fi
 
-PROMPT="${USER_COLOR}%n%f@${HOST_PART} %F{blue}%~%f%F{magenta}\${vcs_info_msg_0_}%f %(?.%F{green}${PROMPT_CHAR}%f.%F{red}${PROMPT_CHAR}%f) "
+PROMPT="${USER_COLOR}%n%f@${HOST_PART} %F{blue}%~%f%F{magenta}\${vcs_info_msg_0_}%f
+%(?.%F{green}${PROMPT_CHAR}%f.%F{red}${PROMPT_CHAR}%f) "

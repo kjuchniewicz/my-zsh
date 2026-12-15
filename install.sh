@@ -3,9 +3,12 @@ set -e
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo ">>> [1/5] Instalacja pakietów (zsh, git, fzf, eza, zoxide, bat, btop, duf, tmux, hx)..."
+echo ">>> [1/5] Instalacja pakietów (zsh, git, fzf, eza, zoxide, bat, btop, duf, tmux, helix)..."
+if ! apt-cache show helix >/dev/null 2>&1; then
+  sudo add-apt-repository -y ppa:maveonair/helix-editor
+fi
 sudo apt-get update
-sudo apt-get install -y zsh git fzf eza zoxide bat btop duf tmux hx
+sudo apt-get install -y zsh git fzf eza zoxide bat btop duf tmux helix
 
 echo ">>> [2/5] Instalacja Antidote..."
 if [[ ! -d "${HOME}/.antidote" ]]; then
