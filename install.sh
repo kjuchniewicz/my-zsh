@@ -4,11 +4,23 @@ set -e
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo ">>> [1/5] Instalacja pakietów (zsh, git, fzf, eza, zoxide, bat, btop, duf, tmux, helix)..."
-if ! apt-cache show helix >/dev/null 2>&1; then
-  sudo add-apt-repository -y ppa:maveonair/helix-editor
-fi
 sudo apt-get update
-sudo apt-get install -y zsh git fzf eza zoxide bat btop duf tmux helix
+sudo apt-get install -y zsh git fzf eza zoxide bat btop duf tmux
+if apt-cache show helix >/dev/null 2>&1; then
+  # Debian trixie / Ubuntu >= 24.04 — helix jest w oficjalnych repozytoriach
+  sudo apt-get install -y helix
+elif command -v add-apt-repository >/dev/null 2>&1; then
+  # Starszy Ubuntu — PPA (nie działa na Debianie)
+  sudo add-apt-repository -y ppa:maveonair/helix-editor
+  sudo apt-get update
+  sudo apt-get install -y helix
+else
+  # Fallback — oficjalny tarball z GitHuba do /usr/local
+  HX_VER="$(curl -fsSL https://api.github.com/repos/helix-editor/helix/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')"
+  curl -fsSL "https://github.com/helix-editor/helix/releases/download/${HX_VER}/helix-${HX_VER}-x86_64-linux.tar.xz" \
+    | sudo tar -xJ -C /usr/local/lib
+  sudo ln -sf /usr/local/lib/helix-*/hx /usr/local/bin/hx
+fi
 
 echo ">>> [2/5] Instalacja Antidote..."
 if [[ ! -d "${HOME}/.antidote" ]]; then
